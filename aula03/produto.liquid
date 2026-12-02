@@ -1,0 +1,37 @@
+<style>
+    .promocao{
+        color: #16A34A;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .percentualDesconto{
+        border: 1px solid #16A34A;
+        width: fit-content;
+        padding: 5px;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        background-color: #16A34A;
+    }
+</style>
+
+
+<h1> <strong>{{ Product.Name }}</strong> </h1>
+
+{% assign precoOriginal = Product.ListPrice %}
+{% assign precoFinal = Product.RetailPrice %}
+{% assign economia = precoOriginal | minus: precoFinal | round: 2 %}
+{% assign percentualDesconto = economia | times: 100.0 | divided_by: precoOriginal | floor %}
+
+{% if precoFinal < precoOriginal %}
+    <p class="percentualDesconto">{{ percentualDesconto }}% OFF</p>
+    <p>De: <s>{{precoOriginal | money: Currency}}</s></p>
+    <p class="promocao">Por: {{ precoFinal | money: Currency}} </p>
+
+    <p>Você economiza {{ economia | money: Currency}}</p>
+    <p><strong>Oferta especial</strong></p>
+{% else %}
+    <p> Por: {{ precoOriginal | money: Currency }} </p>
+
+{% endif %}

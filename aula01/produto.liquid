@@ -1,0 +1,11 @@
+<h1> {{ Product.Name }} </h1>
+
+{% assign precoOriginal = Product.ListPrice %}
+{% assign precoFinal = Product.RetailPrice %}
+
+{% if precoFinal < precoOriginal %}
+    <p>Preço promoção: R$ {{ precoFinal }} </p>
+{% else %}
+    <p> Preço regular: R$ {{ precoOriginal }} </p>
+
+{% endif %}

@@ -1,0 +1,7 @@
+<h1>{{ Product.Name }}</h1>
+
+{% if Product.Stock > 0 %}
+    <p>Produto disponível</p>
+{% else %}
+    <p>Produto indisponível</p>
+{% endif %}

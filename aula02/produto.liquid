@@ -1,0 +1,23 @@
+<style>
+    .promocao{
+        color: #16A34A
+    }
+</style>
+
+
+<h1> <strong>{{ Product.Name }}</strong> </h1>
+
+{% assign precoOriginal = Product.ListPrice %}
+{% assign precoFinal = Product.RetailPrice %}
+{% assign economia = precoOriginal | minus: precoFinal | round: 2 %}
+
+{% if precoFinal < precoOriginal %}
+    <p>De: <s>{{precoOriginal | money: Currency}}</s></p>
+    <p class="promocao">Por: {{ precoFinal | money: Currency}} </p>
+
+    <p>Você economiza {{ economia | money: Currency}}</p>
+    <p><strong>Oferta especial</strong></p>
+{% else %}
+    <p> Por: {{ precoOriginal | money: Currency }} </p>
+
+{% endif %}

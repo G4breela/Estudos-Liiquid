@@ -1,0 +1,108 @@
+<style>
+
+    *{
+
+        font-family: -apple-system-body,ui-sans-serif,-apple-system,system-ui,Segoe UI,Helvetica,Apple Color Emoji,Arial,sans-serif,Segoe UI Emoji,Segoe UI Symbol;
+    }
+
+    .promocao{
+        color: #16A34A;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .percentualDesconto{
+        border: 1px solid #16A34A;
+        width: fit-content;
+        padding: 5px;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        background-color: #16A34A;
+    }
+
+    .estoque{
+        color: #E25507;
+    }
+
+    .estoque::before {
+        content: "!";
+        display: inline-flex;
+        width: 18px;
+        height: 18px;
+        justify-content: center;
+        border: 1px solid #E25507;
+        border-radius: 50%;
+        margin-right: 6px;
+        font-size: 12px;
+        font-weight: bold;
+        box-sizing: border-box;
+    }
+
+    .stock {
+        color: #16A34A;
+    }
+
+    .stock::before {
+        content: "✓";
+        border: 1px solid #16A34A;
+    }
+
+    .outOfStock {
+        color: #DC2626;
+    }
+
+    .outOfStock::before {
+        content: "×";
+        border: 1px solid #DC2626;
+    }
+
+    .compra{
+    
+        background-color: #16A34A;
+        border: none;
+        padding: 10px;
+        color: #fff;
+        border-radius: 3px;
+        width: 500px;
+    
+    }
+
+    .disabled{
+        background-color: #69a27ef3 !important
+    }
+</style>
+
+
+<h1> {{ Product.Name }} </h1>
+
+{% assign precoOriginal = Product.ListPrice %}
+{% assign precoFinal = Product.RetailPrice %}
+{% assign economia = precoOriginal | minus: precoFinal | round: 2 %}
+{% assign percentualDesconto = precoOriginal | minus: precoFinal | times: 100.0 | divided_by: precoOriginal | floor%}
+
+{% if precoFinal < precoOriginal %}
+    <p class="percentualDesconto">{{ percentualDesconto }}% OFF</p>
+    <p>De: <s>{{precoOriginal | money: Currency}}</s></p>
+    <p class="promocao">Por: {{ precoFinal | money: Currency}} </p>
+
+    <p>Você economiza {{ economia | money: Currency}}</p>
+    <p><strong>Oferta especial</strong></p>
+{% else %}
+    <p> Por: {{ precoOriginal | money: Currency }} </p>
+{% endif %}
+
+{% assign estoque = Product.Stock %}
+
+{% if estoque > 5 %}
+    <p class="estoque stock"><strong> Em estoque</strong></p>
+    <button class="compra"><strong>Compre Agora</strong></button>
+
+{% elsif estoque > 0 %}
+
+    <p class="estoque"><strong> Restam apenas {{ Product.Stock }} unidades!</strong></p>
+    <button class="compra"><strong>Compre Agora</strong></button>
+{% else %}
+    <p class="estoque outOfStock"><strong>Estoque indisponível</strong></p>
+    <button class="compra disabled" disabled><strong>Indisponível</strong></button>
+{% endif %}
