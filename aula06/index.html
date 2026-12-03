@@ -1,0 +1,161 @@
+<style>
+
+    *{
+
+        font-family: -apple-system-body,ui-sans-serif,-apple-system,system-ui,Segoe UI,Helvetica,Apple Color Emoji,Arial,sans-serif,Segoe UI Emoji,Segoe UI Symbol;
+    }
+
+    .promocao{
+        color: #16A34A;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .percentualDesconto{
+        border: 1px solid #16A34A;
+        width: fit-content;
+        padding: 5px;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        background-color: #16A34A;
+    }
+
+    .estoque{
+        color: #E25507;
+    }
+
+    .estoque::before {
+        content: "!";
+        display: inline-flex;
+        width: 18px;
+        height: 18px;
+        justify-content: center;
+        border: 1px solid #E25507;
+        border-radius: 50%;
+        margin-right: 6px;
+        font-size: 12px;
+        font-weight: bold;
+        box-sizing: border-box;
+    }
+
+    .stock {
+        color: #16A34A;
+    }
+
+    .stock::before {
+        content: "✓";
+        border: 1px solid #16A34A;
+    }
+
+    .outOfStock {
+        color: #DC2626;
+    }
+
+    .outOfStock::before {
+        content: "×";
+        border: 1px solid #DC2626;
+    }
+
+    .compra{
+    
+        background-color: #16A34A;
+        border: none;
+        padding: 10px;
+        color: #fff;
+        border-radius: 3px;
+        min-width: 500px;
+    
+    }
+
+    .disabled{
+        background-color: #69a27ef3 !important
+    }
+
+
+    #variacao{
+    
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.2rem;
+    max-width:300px
+
+    
+    }
+
+    .variacao{
+    text-align: center;
+    width: 35px;
+    height: 35px;
+    border:1px solid #4F4F4F;
+    background-color: #303030;
+    color: #fff;
+    border-radius: 5px;
+}
+</style>
+
+
+<h1> Tênis Casual </h1>
+
+
+
+
+
+
+
+    <p class="percentualDesconto">33% OFF</p>
+    <p>De: <s>R$ 299,90</s></p>
+    <p class="promocao">Por: R$ 199,90 </p>
+
+    <p>Você economiza R$ 100,00</p>
+    <p><strong>Oferta especial</strong></p>
+
+
+
+
+
+ <p>Selecione o tamanho</p>
+<div id="variacao">
+
+    
+        <button class="variacao">35</button>
+
+       
+
+
+
+    
+        <button class="variacao">36</button>
+
+       
+
+
+
+    
+        <button class="variacao">37</button>
+
+       
+
+
+
+    
+        <button class="variacao">38</button>
+
+       
+
+
+
+    
+        <button class="variacao">39</button>
+
+       
+
+
+
+ </div>
+
+
+
+
+    <p class="estoque outOfStock"><strong>Estoque indisponível</strong></p>
+    <button class="compra disabled" disabled><strong>Indisponível</strong></button>
