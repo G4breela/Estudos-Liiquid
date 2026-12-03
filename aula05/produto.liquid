@@ -1,0 +1,7 @@
+{% assign fornecedor = Product.Supplier %}
+
+{% if fornecedor.Name != "" and fornecedor.Name %}
+    <p>{{ fornecedor }}</p>
+{% else %}
+    <p>Fornecedor não encontrado</p>
+{% endif %}
